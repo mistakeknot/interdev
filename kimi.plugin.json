@@ -1,6 +1,6 @@
 {
   "name": "interdev",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Developer tooling for Claude Code — MCP CLI interaction and Claude Code reference.",
   "license": "MIT",
   "keywords": [
