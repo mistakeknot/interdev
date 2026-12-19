@@ -34,3 +34,12 @@ def test_skill_has_frontmatter(skill_dir):
     fm, _ = parse_frontmatter(skill_dir / "SKILL.md")
     assert fm is not None, f"{skill_dir.name}/SKILL.md has no frontmatter"
     assert "description" in fm, f"{skill_dir.name}/SKILL.md frontmatter missing 'description'"
+
+
+def test_interdev_shims_redirect_to_aleph_plugin():
+    for skill in ("mcp-cli", "working-with-claude-code"):
+        for fname, limit in (("SKILL.md", 2048), ("SKILL-compact.md", 1024)):
+            text = (SKILLS_DIR / skill / fname).read_text(encoding="utf-8")
+            assert len(text.encode("utf-8")) <= limit
+            assert "interplug:aleph-plugin" in text
+            assert "deprecated" in text.lower()
